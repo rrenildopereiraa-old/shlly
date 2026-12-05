@@ -1,7 +1,6 @@
 export type ColorScheme = "light" | "dark" | "auto";
 
-// Named before the rename to tdsh; kept so saved settings survive it.
-export const STORAGE_KEY = "framelime-color-scheme";
+export const STORAGE_KEY = "tdsh-color-scheme";
 
 export const SCHEME_CLASS: Record<ColorScheme, string> = {
   light: "cs:l",
