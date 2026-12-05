@@ -15,7 +15,7 @@ export const DEFAULT_MODE: Mode = "dark";
 export const DEFAULT_PADDING = 64;
 const MAX_PADDING = 512;
 
-const OPTIONS = {
+export const OPTIONS = {
   lines: { type: "string", short: "L" },
   lang: { type: "string", short: "l" },
   output: { type: "string", short: "o" },

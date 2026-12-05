@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
     // links still open, query and all, now that the editor is back at `/`.
     return [{ source: "/editor", destination: "/", permanent: true }];
   },
+  async rewrites() {
+    // Every docs page as plain Markdown, for agents: add .md to its address.
+    return [
+      { source: "/docs.md", destination: "/docs-md/index" },
+      { source: "/docs/:slug.md", destination: "/docs-md/:slug" },
+    ];
+  },
 };
 
 export default nextConfig;
