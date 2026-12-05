@@ -127,7 +127,7 @@ const SECTIONS_OPEN_BY_DEFAULT: Record<SectionId, boolean> = {
   colors: false,
 };
 
-const SECTIONS_KEY = "tdsh:inspector-sections";
+const SECTIONS_KEY = "shlly:inspector-sections";
 
 /** Which sections are open, kept in this browser so the panel opens as it was left. */
 function useOpenSections() {

@@ -15,10 +15,10 @@ import tsx from "@shikijs/langs/tsx";
 import typescript from "@shikijs/langs/typescript";
 import vue from "@shikijs/langs/vue";
 import type { FrameColors } from "../components/frame";
-import amber from "tdsh/themes/amber-theme.json";
-import eclipsa from "tdsh/themes/eclipsa-theme.json";
-import limeDark from "tdsh/themes/lime-dark-theme.json";
-import limeLight from "tdsh/themes/lime-light-theme.json";
+import amber from "shlly/themes/amber-theme.json";
+import eclipsa from "shlly/themes/eclipsa-theme.json";
+import limeDark from "shlly/themes/lime-dark-theme.json";
+import limeLight from "shlly/themes/lime-light-theme.json";
 import tinycolor from "tinycolor2";
 import type { ResolvedMode } from "./chrome-theme";
 import {

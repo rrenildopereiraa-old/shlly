@@ -35,7 +35,7 @@ const LOCAL_THEMES: Record<string, ThemeRegistration> = {
 interface ThemeFamily {
   /** What people type after `--theme`. */
   id: string;
-  /** Shown by `tdsh themes`. */
+  /** Shown by `shlly themes`. */
   label: string;
   /** Shiki theme names. A family with only `dark` looks the same in both modes. */
   light?: string;
@@ -43,7 +43,7 @@ interface ThemeFamily {
 }
 
 /**
- * The themes people pick from, in the order `tdsh themes` lists them. A
+ * The themes people pick from, in the order `shlly themes` lists them. A
  * family with both modes follows `--mode`; its variants (`lime-light`) pick
  * one directly.
  */
@@ -124,7 +124,7 @@ export async function loadShikiTheme(shikiName: string): Promise<ThemeRegistrati
   return (await load()).default as ThemeRegistration;
 }
 
-/** The token colors `tdsh themes` draws its swatches in. */
+/** The token colors `shlly themes` draws its swatches in. */
 export function previewColors(shikiName: string): string[] {
   const entry = (catalog as Record<string, { preview: Record<string, string> }>)[shikiName];
   if (!entry) return [];

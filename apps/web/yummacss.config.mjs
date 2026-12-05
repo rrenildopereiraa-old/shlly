@@ -19,7 +19,7 @@ export default defineConfig({
   ],
   theme: {
     colors: {
-      // tdsh is black and white: zinc neutrals, black on white and white on
+      // shlly is black and white: zinc neutrals, black on white and white on
       // black. The one exception is the code accent and the diff and toast states.
       brand: { light: "#09090b", dark: "#fafafa" },
       accent: { light: "#09090b", dark: "#fafafa" },
@@ -38,7 +38,7 @@ export default defineConfig({
       "diff-remove": "#fca5a5",
       warning: "#fcd34d",
 
-      // Yumma UI's tokens in tdsh's zinc: its controls keep their keycap
+      // Yumma UI's tokens in shlly's zinc: its controls keep their keycap
       // shadows and borders; the primary fill is solid black, or white in dark mode.
       raised: { light: "#ffffff", dark: "#18181b" },
       well: { light: "#f4f4f5", dark: "#111113" },
