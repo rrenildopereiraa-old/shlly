@@ -1,6 +1,10 @@
 import type { MetadataRoute } from "next";
+import { docHref, docs } from "@/lib/docs.ts";
 import { site } from "@/lib/site.ts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: site.url, changeFrequency: "monthly", priority: 1 }];
+  return docs.map((doc) => ({
+    url: `${site.url}${docHref(doc.slug)}`,
+    changeFrequency: "monthly",
+  }));
 }

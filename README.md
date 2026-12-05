@@ -1,15 +1,19 @@
 # shlly
 
-Gorgeous code images, fully customizable from the UI.
+Code images from the terminal, for people and AI agents.
+
+```bash
+npx shlly app.ts
+```
 
 ## Layout
 
 This is a Vite+ workspace:
 
-| Folder       | Package      | What it is                                        |
-| ------------ | ------------ | ------------------------------------------------- |
-| `apps/web`   | `@shlly/web` | The website: the editor, and soon the docs        |
-| `packages/*` |              | Published packages, starting with the `shlly` CLI |
+| Folder           | Package      | What it is    |
+| ---------------- | ------------ | ------------- |
+| `apps/web`       | `@shlly/web` | The docs site |
+| `packages/shlly` | `shlly`      | The CLI       |
 
 ## Development
 

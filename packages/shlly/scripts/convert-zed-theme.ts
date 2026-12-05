@@ -4,6 +4,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const [input, themeName, output, displayName, source] = process.argv.slice(2);
+if (!input || !themeName || !output || !displayName) {
+  throw new Error(
+    "Usage: convert-zed-theme.ts <zed.json> <theme name> <out.json> <display name> [source note]",
+  );
+}
 
 interface ZedStyle {
   [key: string]: unknown;
