@@ -2,7 +2,7 @@ import { visit } from "unist-util-visit";
 
 /**
  * Hands every fenced code block to the `<Code>` component as its source, so
- * the block is highlighted on the server with tdsh's own theme.
+ * the block is highlighted on the server with shlly's own theme.
  * A fence's meta can name it: ```ts title="app.ts"
  */
 export default function rehypeCode() {

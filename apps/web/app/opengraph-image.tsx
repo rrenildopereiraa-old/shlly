@@ -46,7 +46,7 @@ export default function Image() {
             letterSpacing: -4,
           }}
         >
-          tdsh
+          shlly
         </div>
         <div style={{ display: "flex", marginTop: 28, fontSize: 40, color: "#a1a1aa" }}>
           Code images from the terminal, for people and AI agents.

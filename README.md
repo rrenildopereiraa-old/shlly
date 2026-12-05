@@ -1,4 +1,4 @@
-# tdsh
+# shlly
 
 Gorgeous code images, fully customizable from the UI.
 
@@ -6,10 +6,10 @@ Gorgeous code images, fully customizable from the UI.
 
 This is a Vite+ workspace:
 
-| Folder       | Package     | What it is                                       |
-| ------------ | ----------- | ------------------------------------------------ |
-| `apps/web`   | `@tdsh/web` | The website: the editor, and soon the docs       |
-| `packages/*` |             | Published packages, starting with the `tdsh` CLI |
+| Folder       | Package      | What it is                                        |
+| ------------ | ------------ | ------------------------------------------------- |
+| `apps/web`   | `@shlly/web` | The website: the editor, and soon the docs        |
+| `packages/*` |              | Published packages, starting with the `shlly` CLI |
 
 ## Development
 

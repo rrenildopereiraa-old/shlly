@@ -17,8 +17,8 @@ import { previewColors, resolveTheme, THEME_FAMILIES, type Mode } from "./themes
 const out = process.stdout;
 const err = process.stderr;
 
-// A reader that stops early, like `tdsh themes | head`, closes the pipe:
-// that ends tdsh quietly instead of crashing it.
+// A reader that stops early, like `shlly themes | head`, closes the pipe:
+// that ends shlly quietly instead of crashing it.
 out.on("error", (error: NodeJS.ErrnoException) => {
   if (error.code === "EPIPE") process.exit(0);
   throw error;
@@ -53,12 +53,12 @@ function help() {
   const flag = (name: string, text: string) => `  ${bold(name.padEnd(24))}${text}`;
   out.write(
     [
-      `${lime("tdsh")} ${dim(`v${packageJson.version}`)}: code images from the terminal`,
+      `${lime("shlly")} ${dim(`v${packageJson.version}`)}: code images from the terminal`,
       "",
       bold("Usage"),
-      `  tdsh <file> [flags]        Render a file to an image`,
-      `  tdsh themes                List themes`,
-      `  tdsh ratios                List ratios and sizes`,
+      `  shlly <file> [flags]        Render a file to an image`,
+      `  shlly themes                List themes`,
+      `  shlly ratios                List ratios and sizes`,
       "",
       bold("Input"),
       flag("<file>", "A file, or - to read from stdin"),
@@ -79,10 +79,10 @@ function help() {
       flag("-v, --version", "Show the version"),
       "",
       bold("Examples"),
-      `  tdsh app.ts`,
-      `  tdsh app.ts -t nord -p 96 -r x-post -o shot.png`,
-      `  tdsh server.go -L 20-48 -m light`,
-      `  cat query.sql | tdsh - -l sql -o query.svg`,
+      `  shlly app.ts`,
+      `  shlly app.ts -t nord -p 96 -r x-post -o shot.png`,
+      `  shlly server.go -L 20-48 -m light`,
+      `  cat query.sql | shlly - -l sql -o query.svg`,
       "",
     ].join("\n"),
   );
@@ -138,7 +138,7 @@ async function readInput(file: string): Promise<string> {
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
     if (code === "ENOENT") throw new UsageError(`No file at ${file}.`);
-    if (code === "EISDIR") throw new UsageError(`${file} is a folder; give tdsh a file.`);
+    if (code === "EISDIR") throw new UsageError(`${file} is a folder; give shlly a file.`);
     throw error;
   }
 }
@@ -157,7 +157,7 @@ function outputFormat(path: string): ImageFormat {
   const extension = extname(path).toLowerCase();
   if (extension === ".png" || extension === ".svg") return extension.slice(1) as ImageFormat;
   throw new UsageError(
-    `tdsh writes .png and .svg images, so --output ${path} needs one of those endings.`,
+    `shlly writes .png and .svg images, so --output ${path} needs one of those endings.`,
   );
 }
 
@@ -181,7 +181,7 @@ function spinner(text: string) {
 
 async function runRender(args: RenderArgs, asJson: boolean) {
   const fromStdin = args.file === "-";
-  const output = args.output ?? `${fromStdin ? "tdsh" : basename(args.file)}.png`;
+  const output = args.output ?? `${fromStdin ? "shlly" : basename(args.file)}.png`;
   const format = outputFormat(output);
   const code = pickLines(await readInput(args.file), args);
   const lang = args.lang ?? (fromStdin ? "text" : languageForFile(args.file));

@@ -1,44 +1,44 @@
 ---
 title: Installation
-description: Install tdsh and make your first images.
+description: Install shlly and make your first images.
 ---
 
-tdsh turns code into an image from the terminal. No browser, no editor: give it a file, get a PNG.
+shlly turns code into an image from the terminal. No browser, no editor: give it a file, get a PNG.
 
 ```bash
-npx tdsh app.ts
+npx shlly app.ts
 ```
 
 That writes `app.ts.png` where you ran it: your code, highlighted, in a window, on a background.
 
 ## Install
 
-Run it once with `npx`, or install it to type `tdsh` anywhere:
+Run it once with `npx`, or install it to type `shlly` anywhere:
 
 ```bash
-npm install --global tdsh
+npm install --global shlly
 ```
 
-tdsh needs Node.js 22 or later.
+shlly needs Node.js 22 or later.
 
 ## Your first images
 
 Pick a theme, some room around the window, and a shape for where you'll post it:
 
 ```bash
-tdsh app.ts -t nord -p 96 -r x-post -o shot.png
+shlly app.ts -t nord -p 96 -r x-post -o shot.png
 ```
 
 Only part of a file, in light mode:
 
 ```bash
-tdsh server.go -L 20-48 -m light
+shlly server.go -L 20-48 -m light
 ```
 
 From another command, as an SVG:
 
 ```bash
-cat query.sql | tdsh - -l sql -o query.svg
+cat query.sql | shlly - -l sql -o query.svg
 ```
 
 ## What's next
