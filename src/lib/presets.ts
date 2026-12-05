@@ -12,8 +12,7 @@ export interface Preset {
 }
 
 // Presets belong to this browser, not to a share link.
-// Named before the rename to tdsh; kept so saved presets survive it.
-export const PRESETS_STORAGE_KEY = "framelime:presets";
+export const PRESETS_STORAGE_KEY = "tdsh:presets";
 
 export const PRESET_NAME_MAX = 40;
 
