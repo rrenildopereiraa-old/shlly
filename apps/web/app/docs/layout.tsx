@@ -29,9 +29,6 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
             <Link href="/docs" className="c:label fs:sm fw:600 td:none">
               Docs
             </Link>
-            <Link href="/" className={NAV_LINK}>
-              Editor
-            </Link>
             <a href={site.repo} className={NAV_LINK}>
               GitHub
             </a>
