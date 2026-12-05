@@ -25,7 +25,7 @@ function InlineCode({ heading, ...props }: ComponentProps<"code"> & { heading?: 
   // In a heading, code keeps the heading's size.
   return (
     <code
-      className={`px:1 br:sm bg:chip c:label ws:nw ${heading ? "" : "fs:sm"}`}
+      className={`px:1 br:md bw:1 bs:s bc:line bg:chip c:label ws:nw ${heading ? "" : "fs:sm"}`}
       style={MONO_STYLE}
       {...props}
     />
@@ -56,11 +56,11 @@ function heading(Tag: "h2" | "h3", className: string) {
 const components: MDXComponents = {
   Callout,
   Code,
-  h2: heading("h2", "mt:14 mb:4 c:label fs:xxl fw:500 lh:2"),
-  h3: heading("h3", "mt:10 mb:3 c:label fs:xl fw:500 lh:2"),
+  h2: heading("h2", "mt:12 mb:3 c:label fs:xxl fw:600 lh:2"),
+  h3: heading("h3", "mt:8 mb:2 c:label fs:xl fw:600 lh:2"),
   p: (props) => <p className="my:4 c:hint lh:5" {...props} />,
   a: ({ href = "", ...props }) => {
-    const className = "c:accent td:u tuo:4 tdc:accent/40 h:tdc:accent";
+    const className = "c:label fw:500 td:u tuo:4 tdc:dash h:tdc:label";
     // Pages go through Next's router; .md, .txt and other sites load as they are.
     return href.startsWith("/") && !/\.(md|txt)$/.test(href) ? (
       <Link href={href} className={className} {...props} />
@@ -80,15 +80,19 @@ const components: MDXComponents = {
     <blockquote className="my:4 mx:0 pl:4 blw:2 bs:s bc:line c:hint" {...props} />
   ),
   table: (props) => (
-    <div className="my:6 o:auto br:xl bw:1 bs:s bc:line">
+    <div className="my:6 o:auto">
       <table className="w:100% bc:c fs:sm" {...props} />
     </div>
   ),
-  thead: (props) => <thead className="bg:surface" {...props} />,
+  thead: (props) => <thead {...props} />,
   th: (props) => (
-    <th className="px:3 py:2 ta:l fw:600 c:label ws:nw bbw:1 bs:s bc:line" {...props} />
+    <th
+      className="pr:4 py:2 ta:l fw:400 c:hint fs:xs tt:u ls:2 ws:nw bbw:1 bs:s bc:line"
+      style={MONO_STYLE}
+      {...props}
+    />
   ),
-  td: (props) => <td className="px:3 py:2 va:t c:hint btw:1 bs:s bc:line" {...props} />,
+  td: (props) => <td className="pr:4 py:3 va:t c:hint bbw:1 bs:s bc:line" {...props} />,
 };
 
 export function useMDXComponents(): MDXComponents {

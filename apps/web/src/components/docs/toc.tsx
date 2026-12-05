@@ -45,7 +45,7 @@ export function TableOfContents() {
 
   return (
     <nav aria-label="On this page" className="d:f fd:c g:3">
-      <h2 className="m:0 c:hint fs:xs fw:400" style={MONO_STYLE}>
+      <h2 className="m:0 c:hint fs:xs fw:400 tt:u ls:2" style={MONO_STYLE}>
         On this page
       </h2>
       <ul className="d:f fd:c m:0 p:0 lst:none blw:1 bs:s bc:line">
@@ -55,7 +55,7 @@ export function TableOfContents() {
               href={`#${heading.id}`}
               className={`d:b py:1 fs:sm td:none ml:-px blw:1 bs:s fv:oc:focus fv:os:s fv:ow:2 ${
                 heading.level === 3 ? "pl:6" : "pl:3"
-              } ${current === heading.id ? "bc:brand c:label" : "bc:transparent c:hint h:c:label"}`}
+              } ${current === heading.id ? "bc:label c:label fw:600" : "bc:transparent c:hint h:c:label"}`}
             >
               {heading.text}
             </a>

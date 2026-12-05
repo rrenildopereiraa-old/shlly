@@ -15,21 +15,27 @@ const LANG_LABELS: Record<string, string> = {
   text: "Output",
 };
 
-/** A fenced code block, drawn like a tdsh window: a tab with its name, the code in Lime. */
+/** A fenced code block: a dark window, three dots and its name, in a light frame. */
 export function Code({ code = "", lang, title }: Props) {
   const label = title ?? (lang ? (LANG_LABELS[lang] ?? lang) : undefined);
   return (
-    <figure className="my:6 mx:0 o:h br:xl bw:1 bs:s bc:line bg:surface">
-      <figcaption className="d:f ai:c jc:sb g:2 h:10 pl:4 pr:2 bbw:1 bs:s bc:line">
-        <span className="d:f ai:c g:2">
-          <span className="d:b w:2 h:2 br:9999 bg:brand" aria-hidden="true" />
-          <span className="c:hint fs:xs" style={MONO_STYLE}>
-            {label ?? "Code"}
+    <figure className="my:6 mx:0 p:1 br:xl bw:1 bs:s bc:line bg:chip">
+      <div className="o:h br:lg bg:term c:term-text">
+        <figcaption className="d:f ai:c g:2 h:10 pl:4 pr:2">
+          <span className="d:b w:2 h:2 br:9999 bg:term-dot" aria-hidden="true" />
+          <span className="d:b w:2 h:2 br:9999 bg:term-dot" aria-hidden="true" />
+          <span className="d:b w:2 h:2 br:9999 bg:term-dot" aria-hidden="true" />
+          {label && (
+            <span className="ml:2 c:term-dim fs:xs" style={MONO_STYLE}>
+              {label}
+            </span>
+          )}
+          <span className="ml:auto">
+            <CopyButton code={code} />
           </span>
-        </span>
-        <CopyButton code={code} />
-      </figcaption>
-      <div dangerouslySetInnerHTML={{ __html: highlight(code, lang) }} />
+        </figcaption>
+        <div dangerouslySetInnerHTML={{ __html: highlight(code, lang) }} />
+      </div>
     </figure>
   );
 }

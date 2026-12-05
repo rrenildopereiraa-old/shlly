@@ -6,5 +6,5 @@ export const site = {
   description: "Gorgeous code images, fully customizable from the UI.",
   url: host ? `https://${host}` : "http://localhost:3000",
   repo: "https://github.com/rrenildopereiraa/tdsh",
-  themeColor: { light: "#fafaf7", dark: "#0b0b0a" },
+  themeColor: { light: "#ffffff", dark: "#09090b" },
 };
