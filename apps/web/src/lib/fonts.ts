@@ -1,13 +1,15 @@
 // Font stacks over the faces loaded in `app/globals.css`.
 
-/** The interface face: Stack Sans Text, made for small sizes. */
-export const SANS = '"Stack Sans Text Variable", system-ui, sans-serif';
+/** The interface face: Hanken Grotesk. */
+export const SANS = '"Hanken Grotesk Variable", system-ui, sans-serif';
 
-/** The wordmark and headings: Stack Sans Notch, with its cut `t` and `a`. */
+/** The wordmark and headings: Hanken Grotesk, set tight. */
 export const DISPLAY_STYLE = {
-  fontFamily: '"Stack Sans Notch Variable", "Stack Sans Text Variable", system-ui, sans-serif',
+  fontFamily: SANS,
+  letterSpacing: "-0.035em",
 } as const;
 
+/** Code, flags and labels in the docs: Geist Mono. */
 export const MONO_STYLE = {
-  fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+  fontFamily: '"Geist Mono Variable", ui-monospace, monospace',
 } as const;

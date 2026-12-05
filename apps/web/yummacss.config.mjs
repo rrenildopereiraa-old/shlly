@@ -1,7 +1,7 @@
 import { defineConfig } from "yummacss";
 
 export default defineConfig({
-  source: ["./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  source: ["./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}", "./mdx-components.tsx"],
   safelist: [
     "cs:l",
     "cs:d",
@@ -19,20 +19,18 @@ export default defineConfig({
   ],
   theme: {
     colors: {
-      // tdsh's lime. Dark mode follows the near-black, lime-lit look;
-      // light mode keeps the bright lime for fills (dark text on it) and a
-      // deeper lime wherever lime is text, an icon or a border on white.
-      // The logo mark: the lime itself in dark mode, a deeper one on white.
-      brand: { light: "#65a30d", dark: "#d4ff3a" },
-      accent: { light: "#4d7c0f", dark: "#d4ff3a" },
-      "accent-dim": { light: "#65a30d", dark: "#a8cc2e" },
-      "on-accent": { light: "#ffffff", dark: "#0b0b0a" },
-      border: { light: "#e3e5dc", dark: "#232421" },
-      page: { light: "#fafaf7", dark: "#0b0b0a" },
-      surface: { light: "#ffffff", dark: "#121311" },
-      "surface-2": { light: "#f1f2ec", dark: "#191a17" },
-      text: { light: "#11120e", dark: "#eeefe9" },
-      "text-dim": { light: "#63665a", dark: "#95978d" },
+      // shlly is black and white: zinc neutrals, black on white and white on
+      // black. The one exception is the code accent and the diff and toast states.
+      brand: { light: "#09090b", dark: "#fafafa" },
+      accent: { light: "#09090b", dark: "#fafafa" },
+      "accent-dim": { light: "#52525b", dark: "#a1a1aa" },
+      "on-accent": { light: "#ffffff", dark: "#09090b" },
+      border: { light: "#e4e4e7", dark: "#27272a" },
+      page: { light: "#ffffff", dark: "#09090b" },
+      surface: { light: "#ffffff", dark: "#111113" },
+      "surface-2": { light: "#f4f4f5", dark: "#18181b" },
+      text: { light: "#09090b", dark: "#fafafa" },
+      "text-dim": { light: "#52525b", dark: "#a1a1aa" },
 
       // The code accent, diff highlights and toast states.
       code: "#2563eb",
@@ -40,25 +38,31 @@ export default defineConfig({
       "diff-remove": "#fca5a5",
       warning: "#fcd34d",
 
-      // Yumma UI's tokens in tdsh's neutrals and lime: its controls keep
-      // their keycap shadows and borders.
-      raised: { light: "#ffffff", dark: "#1a1b18" },
-      well: { light: "#f1f2ec", dark: "#121311" },
-      field: { light: "#ffffff", dark: "#121311" },
-      fill: { light: "#d4ff3a", dark: "#d4ff3a" },
-      "on-fill": { light: "#0b0b0a", dark: "#0b0b0a" },
-      edge: { light: "#9bc21c", dark: "#a8cc2e" },
-      label: { light: "#11120e", dark: "#eeefe9" },
-      hint: { light: "#63665a", dark: "#95978d" },
-      rim: { light: "#dcdfd3", dark: "#050505" },
-      shadow: { light: "#b5b8aa", dark: "#050505" },
-      chip: { light: "#f1f2ec", dark: "#262724" },
-      line: { light: "#e3e5dc", dark: "#262724" },
-      check: { light: "#4d7c0f", dark: "#d4ff3a" },
-      // Switches match the Export button: the same lime in both schemes.
-      on: { light: "#d4ff3a", dark: "#d4ff3a" },
-      knob: { light: "#ffffff", dark: "#3a3b36" },
-      focus: { light: "#65a30d", dark: "#d4ff3a" },
+      // Yumma UI's tokens in shlly's zinc: its controls keep their keycap
+      // shadows and borders; the primary fill is solid black, or white in dark mode.
+      raised: { light: "#ffffff", dark: "#18181b" },
+      well: { light: "#f4f4f5", dark: "#111113" },
+      field: { light: "#ffffff", dark: "#111113" },
+      fill: { light: "#09090b", dark: "#fafafa" },
+      "on-fill": { light: "#ffffff", dark: "#09090b" },
+      edge: { light: "#09090b", dark: "#d4d4d8" },
+      label: { light: "#09090b", dark: "#fafafa" },
+      hint: { light: "#52525b", dark: "#a1a1aa" },
+      rim: { light: "#e4e4e7", dark: "#000000" },
+      shadow: { light: "#d4d4d8", dark: "#000000" },
+      chip: { light: "#f4f4f5", dark: "#27272a" },
+      line: { light: "#e4e4e7", dark: "#27272a" },
+      // A dashed rule framing the docs' main column.
+      dash: { light: "#d4d4d8", dark: "#3f3f46" },
+      // The docs' code window: dark in both schemes.
+      term: "#18181b",
+      "term-dot": "#3f3f46",
+      "term-text": "#fafafa",
+      "term-dim": "#a1a1aa",
+      check: { light: "#09090b", dark: "#fafafa" },
+      on: { light: "#09090b", dark: "#fafafa" },
+      knob: { light: "#ffffff", dark: "#3f3f46" },
+      focus: { light: "#09090b", dark: "#fafafa" },
     },
 
     states: {

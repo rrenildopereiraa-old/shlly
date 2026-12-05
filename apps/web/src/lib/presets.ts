@@ -12,7 +12,7 @@ export interface Preset {
 }
 
 // Presets belong to this browser, not to a share link.
-export const PRESETS_STORAGE_KEY = "tdsh:presets";
+export const PRESETS_STORAGE_KEY = "shlly:presets";
 
 export const PRESET_NAME_MAX = 40;
 

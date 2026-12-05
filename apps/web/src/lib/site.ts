@@ -2,9 +2,9 @@
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const site = {
-  name: "tdsh",
+  name: "shlly",
   description: "Gorgeous code images, fully customizable from the UI.",
   url: host ? `https://${host}` : "http://localhost:3000",
-  repo: "https://github.com/rrenildopereiraa/tdsh",
-  themeColor: { light: "#fafaf7", dark: "#0b0b0a" },
+  repo: "https://github.com/rrenildopereiraa/shlly",
+  themeColor: { light: "#ffffff", dark: "#09090b" },
 };

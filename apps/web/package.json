@@ -1,22 +1,28 @@
 {
-  "name": "@tdsh/web",
+  "name": "@shlly/web",
   "version": "0.1.0",
   "private": true,
-  "description": "tdsh's website: the editor and the docs.",
+  "description": "shlly's website: the editor and the docs.",
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/check-sidebar.mjs && next build",
     "start": "next start",
+    "postinstall": "content-collections build",
+    "check-sidebar": "node scripts/check-sidebar.mjs",
     "validate": "yummacss lint --allow app-root,drawer-backdrop,drawer-popup,frame-collapsible,frame-tab,frame-tab-close,inspector-tabs,menu-popup,popover-popup,select-popup,settings-sheet,toast-root,transparency-grid"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@fontsource-variable/stack-sans-notch": "^5.3.0",
-    "@fontsource-variable/stack-sans-text": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/hanken-grotesk": "^5.3.0",
     "@fontsource/fira-code": "^5.3.0",
+    "@fontsource/hanken-grotesk": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@next/mdx": "^16.5.0",
     "@shikijs/core": "4.6.0",
     "@shikijs/engine-javascript": "4.6.0",
     "@shikijs/langs": "4.6.0",
@@ -30,11 +36,20 @@
     "prettier": "^3.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tdsh": "workspace:*",
-    "tinycolor2": "^1.6.0"
+    "remark-directive": "^4.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "shlly": "workspace:*",
+    "tinycolor2": "^1.6.0",
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
+    "@content-collections/cli": "^0.1.10",
+    "@content-collections/core": "^0.15.5",
+    "@content-collections/next": "^0.2.12",
     "@types/culori": "^4.0.1",
+    "@types/hast": "3.0.5",
+    "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -42,6 +57,7 @@
     "@yummacss/postcss": "^4.13.0",
     "typescript": "~7.0.2",
     "vite-plus": "catalog:",
-    "yummacss": "^4.13.0"
+    "yummacss": "^4.13.0",
+    "zod": "^4.6.7"
   }
 }
