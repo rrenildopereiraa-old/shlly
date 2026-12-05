@@ -19,7 +19,7 @@ export default defineConfig({
   ],
   theme: {
     colors: {
-      // Framelime's lime. Dark mode follows the near-black, lime-lit look;
+      // tdsh's lime. Dark mode follows the near-black, lime-lit look;
       // light mode keeps the bright lime for fills (dark text on it) and a
       // deeper lime wherever lime is text, an icon or a border on white.
       // The logo mark: the lime itself in dark mode, a deeper one on white.
@@ -40,7 +40,7 @@ export default defineConfig({
       "diff-remove": "#fca5a5",
       warning: "#fcd34d",
 
-      // Yumma UI's tokens in Framelime's neutrals and lime: its controls keep
+      // Yumma UI's tokens in tdsh's neutrals and lime: its controls keep
       // their keycap shadows and borders.
       raised: { light: "#ffffff", dark: "#1a1b18" },
       well: { light: "#f1f2ec", dark: "#121311" },

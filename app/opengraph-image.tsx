@@ -47,7 +47,7 @@ export default function Image() {
             letterSpacing: -4,
           }}
         >
-          Framelime
+          tdsh
         </div>
         <div style={{ display: "flex", marginTop: 28, fontSize: 40, color: LIME }}>
           Gorgeous code images, fully customizable from the UI.

@@ -1,4 +1,4 @@
-# Framelime
+# tdsh
 
 Gorgeous code images, fully customizable from the UI.
 

@@ -2,7 +2,7 @@
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const site = {
-  name: "Framelime",
+  name: "tdsh",
   description: "Gorgeous code images, fully customizable from the UI.",
   url: host ? `https://${host}` : "http://localhost:3000",
   repo: "https://github.com/rrenildopereiraa/framelime",
