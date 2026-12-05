@@ -1,15 +1,15 @@
 {
-  "name": "tdsh",
+  "name": "shlly",
   "version": "0.1.0",
   "description": "Gorgeous code images from the terminal, for people and AI agents.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rrenildopereiraa/tdsh.git",
-    "directory": "packages/tdsh"
+    "url": "git+https://github.com/rrenildopereiraa/shlly.git",
+    "directory": "packages/shlly"
   },
   "bin": {
-    "tdsh": "./dist/cli.mjs"
+    "shlly": "./dist/cli.mjs"
   },
   "files": [
     "dist",

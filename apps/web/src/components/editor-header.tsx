@@ -49,7 +49,7 @@ export function EditorHeader({
 
   return (
     <header className="d:f ai:c g:3 p:st t:0 zi:10 px:3 py:2 bbw:1 bs:s bc:line bg:page">
-      <Link href="/" aria-label="tdsh home" className={`d:f ai:c h:8 px:1 br:md td:none ${FOCUS}`}>
+      <Link href="/" aria-label="shlly home" className={`d:f ai:c h:8 px:1 br:md td:none ${FOCUS}`}>
         <Logo />
       </Link>
 

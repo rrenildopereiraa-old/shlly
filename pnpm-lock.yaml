@@ -193,13 +193,16 @@ importers:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@fontsource-variable/stack-sans-notch':
+      '@fontsource-variable/geist-mono':
         specifier: ^5.3.0
         version: 5.3.0
-      '@fontsource-variable/stack-sans-text':
+      '@fontsource-variable/hanken-grotesk':
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/fira-code':
+        specifier: ^5.3.0
+        version: 5.3.0
+      '@fontsource/hanken-grotesk':
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/ibm-plex-mono':
@@ -265,9 +268,9 @@ importers:
       remark-gfm:
         specifier: ^4.0.1
         version: 4.0.1
-      tdsh:
+      shlly:
         specifier: workspace:*
-        version: link:../../packages/tdsh
+        version: link:../../packages/shlly
       tinycolor2:
         specifier: ^1.6.0
         version: 1.6.0
@@ -321,7 +324,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
 
-  packages/tdsh:
+  packages/shlly:
     dependencies:
       '@fontsource/jetbrains-mono':
         specifier: ^5.3.0
@@ -617,14 +620,17 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource-variable/stack-sans-notch@5.3.0':
-    resolution: {integrity: sha512-RDnrc2zMy8WEWgTp9werbgQPbQg86PIdcW6iOV3xV+C9sItFr4oJ2Ta2ir1dpSBXOxjzEFrxRPRm8EncInrVsQ==}
+  '@fontsource-variable/geist-mono@5.3.0':
+    resolution: {integrity: sha512-vBbuwDEo9AkrqADMXOrlAR3DFcJi4/JxeuU43FoiQERnNwsfXNnvxvReZG02cQKmyk4DZkZdBZX3oTDvy2zBAw==}
 
-  '@fontsource-variable/stack-sans-text@5.3.0':
-    resolution: {integrity: sha512-XGBpqu2xfQKbnLRhcaUldEs1a42HQ+nh4kBrIwsHiTilwqLak0uhpxxKhKTjSr9glvbhC6Jyq3oRc5YtGWpkyA==}
+  '@fontsource-variable/hanken-grotesk@5.3.0':
+    resolution: {integrity: sha512-DOd0FqL+3cH2dfNy0JtSq9tUfxBz5mLmHMjTU0DOr3E9Zo6wxuatCl53DIPNrSPgCsnuKyM739BTIG5glCLirw==}
 
   '@fontsource/fira-code@5.3.0':
     resolution: {integrity: sha512-EJL968RJRkakubAj/coU8pSUaeTE5UNoRjtzAr6kGiSZ3jWuN8/AKWHwym/PFUaQL1q7IL/H+EXs4358YhrTBQ==}
+
+  '@fontsource/hanken-grotesk@5.3.0':
+    resolution: {integrity: sha512-eiqAvcMT88tCMCBzn6qKgMHGLJKq3NEXO3+0y9JXqzyty2U6KZnaGtbfiQgzRAXfwFp559hJQ0zBgJ6d89AuTA==}
 
   '@fontsource/ibm-plex-mono@5.3.0':
     resolution: {integrity: sha512-eTgnZjZEGk1QtD3ZstF+Vclo2HLAni8YMy34/DxllwZvyz1lR/1RF/xTiAquOBO7MvqBx8D2Ig2WCPMVfdZu7Q==}
@@ -3134,11 +3140,13 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource-variable/stack-sans-notch@5.3.0': {}
+  '@fontsource-variable/geist-mono@5.3.0': {}
 
-  '@fontsource-variable/stack-sans-text@5.3.0': {}
+  '@fontsource-variable/hanken-grotesk@5.3.0': {}
 
   '@fontsource/fira-code@5.3.0': {}
+
+  '@fontsource/hanken-grotesk@5.3.0': {}
 
   '@fontsource/ibm-plex-mono@5.3.0': {}
 

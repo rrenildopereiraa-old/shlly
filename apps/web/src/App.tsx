@@ -581,7 +581,7 @@ function App() {
         frameBackground.type === "transparent" ? pageColor : undefined,
       );
       const link = document.createElement("a");
-      link.download = `${active.fileName || "tdsh"}.${format}`;
+      link.download = `${active.fileName || "shlly"}.${format}`;
       link.href = dataUrl;
       link.click();
       toast.add({

@@ -15,7 +15,7 @@ export function CopyButton({ code }: { code: string }) {
         setTimeout(() => setCopied(false), 2000);
       }}
       aria-label={copied ? "Copied" : "Copy code"}
-      className="d:f ai:c jc:c w:7 h:7 br:md bw:0 bg:transparent c:hint h:c:label h:bg:chip c:p fv:oc:focus fv:os:s fv:ow:2"
+      className="d:f ai:c jc:c w:7 h:7 br:md bw:0 bg:transparent c:term-dim h:c:term-text h:bg:term-dot c:p fv:oc:term-text fv:os:s fv:ow:2"
     >
       {copied ? <IconCheck size={16} /> : <IconCopy size={16} />}
     </button>

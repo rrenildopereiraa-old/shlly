@@ -8,7 +8,7 @@ export function GET() {
   const lines = [
     `# ${site.name}`,
     "",
-    "> Gorgeous code images from the terminal, for people and AI agents. Run `npx tdsh <file>` to turn a file into a PNG or SVG.",
+    "> Gorgeous code images from the terminal, for people and AI agents. Run `npx shlly <file>` to turn a file into a PNG or SVG.",
     "",
     "Every page below is plain Markdown.",
     "",

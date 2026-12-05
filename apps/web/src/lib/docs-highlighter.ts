@@ -13,31 +13,29 @@ import sql from "@shikijs/langs/sql";
 import tsx from "@shikijs/langs/tsx";
 import typescript from "@shikijs/langs/typescript";
 import { MONO_STYLE } from "@/lib/fonts.ts";
-import limeDark from "tdsh/themes/lime-dark-theme.json";
-import limeLight from "tdsh/themes/lime-light-theme.json";
+import minDark from "@shikijs/themes/min-dark";
 
-const light = limeLight as unknown as ThemeRegistrationAny;
-const dark = limeDark as unknown as ThemeRegistrationAny;
+// Min Dark: greys and one muted accent, so code stays black and white like the rest of the docs.
+const theme = minDark as unknown as ThemeRegistrationAny;
 
 let highlighter: HighlighterCore | undefined;
 
 function get(): HighlighterCore {
   highlighter ??= createHighlighterCoreSync({
-    themes: [light, dark],
+    themes: [theme],
     langs: [shellscript, typescript, tsx, json, markdown, go, sql],
     engine: createJavaScriptRegexEngine(),
   });
   return highlighter;
 }
 
-/** A docs code block as HTML, in tdsh's Lime theme, following the page's light or dark scheme. */
+/** A docs code block as HTML, on the dark code window in both schemes. */
 export function highlight(code: string, lang = "text"): string {
   const shiki = get();
   const resolved = isPlainLang(lang) || shiki.getLoadedLanguages().includes(lang) ? lang : "text";
   return shiki.codeToHtml(code.replace(/\n$/, ""), {
     lang: resolved,
-    themes: { light: light.name!, dark: dark.name! },
-    defaultColor: "light-dark()",
+    theme: theme.name!,
     transformers: [
       {
         pre(node) {
@@ -45,7 +43,9 @@ export function highlight(code: string, lang = "text"): string {
             node,
             "m:0 p:4 o:auto fs:sm lh:5 fv:oc:focus fv:os:s fv:ow:2 fv:oo:-2",
           );
-          node.properties.style = `${node.properties.style ?? ""};font-family:${MONO_STYLE.fontFamily}`;
+          // The window behind it sets the background.
+          const style = String(node.properties.style ?? "").replace(/background-color:[^;]+;?/, "");
+          node.properties.style = `${style};font-family:${MONO_STYLE.fontFamily}`;
         },
       },
     ],

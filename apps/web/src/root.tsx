@@ -5,7 +5,7 @@ import { StrictMode } from "react";
 import App from "./App.tsx";
 import { ToastProvider } from "./components/toast-provider.tsx";
 import { ChromeThemeProvider } from "./lib/chrome-theme.tsx";
-import "./tdsh.css";
+import "./shlly.css";
 
 export default function SiRoot() {
   return (
