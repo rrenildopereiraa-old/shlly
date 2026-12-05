@@ -13,7 +13,7 @@ export function Splash() {
         className="fs:xxl fw:500 lh:1 c:label an:reveal adu:400 @prm:an:none"
         style={DISPLAY_STYLE}
       >
-        Framelime
+        tdsh
       </span>
       <span className="p:a w:1 h:1 o:h">Loading the editor</span>
     </div>

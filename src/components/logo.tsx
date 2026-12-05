@@ -1,6 +1,6 @@
 import { DISPLAY_STYLE } from "@/lib/fonts.ts";
 
-/** Framelime's mark: three stacked bars, fading as they narrow. */
+/** tdsh's mark: three stacked bars, fading as they narrow. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 31 48" fill="currentColor" aria-hidden="true" className={className}>
@@ -17,7 +17,7 @@ export function Logo() {
     <span className="d:f ai:c g:2 fs:0 us:none">
       <LogoMark className="d:b w:4 h:6 c:brand" />
       <span className="d:none @md:d:b fs:lg fw:500 lh:1 c:label" style={DISPLAY_STYLE}>
-        Framelime
+        tdsh
       </span>
     </span>
   );

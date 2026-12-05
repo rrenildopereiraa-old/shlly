@@ -36,7 +36,7 @@ export const RANDOMIZE_GROUPS: { id: RandomizeGroup; label: string }[] = [
 const GROUP_IDS = new Set<string>(RANDOMIZE_GROUPS.map((group) => group.id));
 
 // Locks belong to this browser, not to a share link.
-export const LOCKS_STORAGE_KEY = "framelime:randomize-locks";
+export const LOCKS_STORAGE_KEY = "tdsh:randomize-locks";
 
 // Within the font size slider's range, kept to sizes that read well at a glance.
 const RANDOM_FONT_SIZE_MIN = 12;
