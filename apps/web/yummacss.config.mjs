@@ -1,7 +1,7 @@
 import { defineConfig } from "yummacss";
 
 export default defineConfig({
-  source: ["./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  source: ["./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}", "./mdx-components.tsx"],
   safelist: [
     "cs:l",
     "cs:d",

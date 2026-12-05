@@ -1,13 +1,54 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import type { DocPage } from "./doc-pages.ts";
+import { allDocs } from "content-collections";
+import { sidebarConfig } from "@/config/sidebar.ts";
 
-export { DOC_PAGES, docHref, docMarkdownHref, findDoc } from "./doc-pages.ts";
-export type { DocPage } from "./doc-pages.ts";
+export type Doc = (typeof allDocs)[number];
 
-const CONTENT_DIR = path.join(process.cwd(), "content/docs");
+/** A page's title and address, small enough to hand to a client component. */
+export interface DocLink {
+  title: string;
+  href: string;
+}
 
-/** A page's Markdown, as written in content/docs. Server only. */
-export function readDoc(page: DocPage): string {
-  return readFileSync(path.join(CONTENT_DIR, `${page.slug || "index"}.md`), "utf8");
+export interface DocSection {
+  title: string;
+  links: DocLink[];
+}
+
+const bySlug = new Map(allDocs.map((doc) => [doc.slug, doc]));
+
+/** Every page, in the sidebar's reading order. */
+export const docs: Doc[] = sidebarConfig.docs
+  .flatMap((section) => section.items)
+  .map((slug) => bySlug.get(slug))
+  .filter((doc): doc is Doc => doc !== undefined);
+
+export function findDoc(slug: string): Doc | undefined {
+  return bySlug.get(slug);
+}
+
+export function docHref(slug: string): string {
+  return `/docs/${slug}`;
+}
+
+/** The sidebar's sections with each page's title, for the navigation. */
+export function docSections(): DocSection[] {
+  return sidebarConfig.docs.map((section) => ({
+    title: section.title,
+    links: section.items.map((slug) => ({
+      title: bySlug.get(slug)?.title ?? slug,
+      href: docHref(slug),
+    })),
+  }));
+}
+
+/** The pages before and after this one in reading order. */
+export function docNeighbors(slug: string): { previous?: DocLink; next?: DocLink } {
+  const index = docs.findIndex((doc) => doc.slug === slug);
+  const link = (doc?: Doc) => doc && { title: doc.title, href: docHref(doc.slug) };
+  return { previous: link(docs[index - 1]), next: link(docs[index + 1]) };
+}
+
+/** The page as plain Markdown: its title, its description and its body as written. */
+export function docMarkdown(doc: Doc): string {
+  return `# ${doc.title}\n\n${doc.description}\n\n${doc.content.trim()}\n`;
 }

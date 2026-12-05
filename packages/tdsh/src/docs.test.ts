@@ -4,8 +4,8 @@ import { OPTIONS } from "./args.ts";
 import { RATIOS } from "./ratios.ts";
 import { THEME_FAMILIES } from "./themes.ts";
 
-const DOCS = new URL("../../../apps/web/content/docs/", import.meta.url);
-const read = (page: string) => readFileSync(new URL(`${page}.md`, DOCS), "utf8");
+const DOCS = new URL("../../../apps/web/src/content/docs/", import.meta.url);
+const read = (page: string) => readFileSync(new URL(`${page}.mdx`, DOCS), "utf8");
 
 /** The docs list what the CLI accepts, so adding a flag, theme or ratio means documenting it. */
 describe("docs", () => {
