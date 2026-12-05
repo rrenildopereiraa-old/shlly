@@ -1,4 +1,48 @@
 {
+  "Mono Light": {
+    "frame": {
+      "page": "#ffffff",
+      "surface": "#fafafa",
+      "border": "#e4e4e7",
+      "accentDim": "#8b8b94",
+      "tabBar": "#f4f4f5",
+      "tabActive": "#ffffff",
+      "statusBarBg": "#f4f4f5",
+      "statusBarText": "#09090b",
+      "highlightMark": "#09090b1a",
+      "highlightAdd": "#16a34a1f",
+      "highlightRemove": "#dc26261f"
+    },
+    "preview": {
+      "comment": "#a1a1aa",
+      "keyword": "#09090b",
+      "name": "#3f3f46",
+      "string": "#71717a",
+      "func": "#09090b"
+    }
+  },
+  "Mono Dark": {
+    "frame": {
+      "page": "#0c0c0e",
+      "surface": "#111113",
+      "border": "#27272a",
+      "accentDim": "#71717a",
+      "tabBar": "#09090b",
+      "tabActive": "#0c0c0e",
+      "statusBarBg": "#18181b",
+      "statusBarText": "#fafafa",
+      "highlightMark": "#ffffff26",
+      "highlightAdd": "#4ade8026",
+      "highlightRemove": "#f8717126"
+    },
+    "preview": {
+      "comment": "#52525b",
+      "keyword": "#ffffff",
+      "name": "#c4c4cc",
+      "string": "#a1a1aa",
+      "func": "#fafafa"
+    }
+  },
   "Lime Light": {
     "frame": {
       "page": "#ffffff",

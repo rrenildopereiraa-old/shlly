@@ -7,6 +7,8 @@ import claudeLight from "../themes/claude-light-theme.json" with { type: "json" 
 import eclipsa from "../themes/eclipsa-theme.json" with { type: "json" };
 import limeDark from "../themes/lime-dark-theme.json" with { type: "json" };
 import limeLight from "../themes/lime-light-theme.json" with { type: "json" };
+import monoDark from "../themes/mono-dark-theme.json" with { type: "json" };
+import monoLight from "../themes/mono-light-theme.json" with { type: "json" };
 
 export type Mode = "light" | "dark";
 
@@ -24,6 +26,8 @@ export interface FrameColors {
 
 /** Themes that ship as files in this package, under their Shiki names. */
 const LOCAL_THEMES: Record<string, ThemeRegistration> = {
+  "Mono Light": monoLight as unknown as ThemeRegistration,
+  "Mono Dark": monoDark as unknown as ThemeRegistration,
   "Lime Light": limeLight as unknown as ThemeRegistration,
   "Lime Dark": limeDark as unknown as ThemeRegistration,
   Eclipsa: eclipsa as unknown as ThemeRegistration,
@@ -44,10 +48,11 @@ interface ThemeFamily {
 
 /**
  * The themes people pick from, in the order `shlly themes` lists them. A
- * family with both modes follows `--mode`; its variants (`lime-light`) pick
+ * family with both modes follows `--mode`; its variants (`mono-light`) pick
  * one directly.
  */
 export const THEME_FAMILIES: ThemeFamily[] = [
+  { id: "mono", label: "Mono", light: "Mono Light", dark: "Mono Dark" },
   { id: "lime", label: "Lime", light: "Lime Light", dark: "Lime Dark" },
   { id: "eclipsa", label: "Eclipsa", dark: "Eclipsa" },
   { id: "amber", label: "Amber", dark: "Amber" },

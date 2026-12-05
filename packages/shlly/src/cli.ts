@@ -32,7 +32,6 @@ const bold = paint("1");
 const dim = paint("2");
 const green = paint("32");
 const red = paint("31");
-const lime = (text: string) => (pretty ? `\x1b[38;2;212;255;58m${text}\x1b[0m` : text);
 
 /** A truecolor block, for theme swatches. */
 function swatch(color: string, text = "  ") {
@@ -53,7 +52,7 @@ function help() {
   const flag = (name: string, text: string) => `  ${bold(name.padEnd(24))}${text}`;
   out.write(
     [
-      `${lime("shlly")} ${dim(`v${packageJson.version}`)}: code images from the terminal`,
+      `${bold("shlly")} ${dim(`v${packageJson.version}`)}: code images from the terminal`,
       "",
       bold("Usage"),
       `  shlly <file> [flags]        Render a file to an image`,
@@ -111,7 +110,7 @@ function listThemes(mode: Mode, asJson: boolean) {
     out.write(`  ${preview}  ${bold(row.id.padEnd(12))}${row.label.padEnd(12)}${modes}\n`);
   }
   out.write(
-    `\n  ${dim(`Showing ${mode} mode. Pick a mode directly with ids like lime-light or github-dark.`)}\n`,
+    `\n  ${dim(`Showing ${mode} mode. Pick a mode directly with ids like mono-light or github-dark.`)}\n`,
   );
 }
 
@@ -170,7 +169,7 @@ function spinner(text: string) {
   if (!pretty || !err.isTTY) return () => {};
   const frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
   let frame = 0;
-  const draw = () => err.write(`\r${lime(frames[frame++ % frames.length]!)} ${dim(text)}`);
+  const draw = () => err.write(`\r${bold(frames[frame++ % frames.length]!)} ${dim(text)}`);
   draw();
   const timer = setInterval(draw, 80);
   return () => {

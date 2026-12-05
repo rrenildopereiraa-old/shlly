@@ -11,7 +11,7 @@ describe("parse", () => {
   it("renders a file with the defaults", () => {
     const args = render(["app.ts"]);
     expect(args.file).toBe("app.ts");
-    expect(args.theme.id).toBe("lime");
+    expect(args.theme.id).toBe("mono");
     expect(args.theme.mode).toBe("dark");
     expect(args.padding).toBe(64);
     expect(args.ratio.id).toBe("auto");

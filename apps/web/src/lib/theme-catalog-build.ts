@@ -5,6 +5,8 @@ import amber from "shlly/themes/amber-theme.json";
 import eclipsa from "shlly/themes/eclipsa-theme.json";
 import limeDark from "shlly/themes/lime-dark-theme.json";
 import limeLight from "shlly/themes/lime-light-theme.json";
+import monoDark from "shlly/themes/mono-dark-theme.json";
+import monoLight from "shlly/themes/mono-light-theme.json";
 import { readThemeFrameColors } from "./highlighter";
 import { CATALOG_LOADERS, type CatalogEntry, type PreviewColors } from "./theme-catalog";
 
@@ -22,7 +24,7 @@ const SAMPLE_TOKENS: Record<keyof PreviewColors, string> = {
   func: "greet",
 };
 
-const BUILTIN = [limeLight, limeDark, eclipsa, amber];
+const BUILTIN = [monoLight, monoDark, limeLight, limeDark, eclipsa, amber];
 
 /** Reads frame and preview colors from every theme the picker offers. */
 export async function buildThemeCatalog(): Promise<Record<string, CatalogEntry>> {
