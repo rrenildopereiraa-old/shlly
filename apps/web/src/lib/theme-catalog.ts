@@ -1,6 +1,6 @@
 import type { ThemeRegistration } from "@shikijs/core";
 import type { FrameColors } from "../components/frame";
-import catalog from "../themes/catalog.json";
+import catalog from "tdsh/themes/catalog.json";
 
 /**
  * The popular themes in the picker, beside the built-in ones. A theme with
@@ -33,8 +33,8 @@ export const CATALOG_LOADERS: Record<string, () => ThemeModule> = {
   "one-light": () => import("@shikijs/themes/one-light"),
   "one-dark-pro": () => import("@shikijs/themes/one-dark-pro"),
   // From the Claude Vellum theme for Zed, converted by scripts/convert-zed-theme.ts.
-  "Claude Light": () => import("../themes/claude-light-theme.json") as unknown as ThemeModule,
-  "Claude Dark": () => import("../themes/claude-dark-theme.json") as unknown as ThemeModule,
+  "Claude Light": () => import("tdsh/themes/claude-light-theme.json") as unknown as ThemeModule,
+  "Claude Dark": () => import("tdsh/themes/claude-dark-theme.json") as unknown as ThemeModule,
   dracula: () => import("@shikijs/themes/dracula"),
   nord: () => import("@shikijs/themes/nord"),
 };

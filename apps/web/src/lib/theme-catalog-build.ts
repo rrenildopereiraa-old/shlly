@@ -1,10 +1,10 @@
 import { createHighlighterCore, type ThemeRegistration } from "@shikijs/core";
 import { createJavaScriptRegexEngine } from "@shikijs/engine-javascript";
 import typescript from "@shikijs/langs/typescript";
-import amber from "../themes/amber-theme.json";
-import eclipsa from "../themes/eclipsa-theme.json";
-import limeDark from "../themes/lime-dark-theme.json";
-import limeLight from "../themes/lime-light-theme.json";
+import amber from "tdsh/themes/amber-theme.json";
+import eclipsa from "tdsh/themes/eclipsa-theme.json";
+import limeDark from "tdsh/themes/lime-dark-theme.json";
+import limeLight from "tdsh/themes/lime-light-theme.json";
 import { readThemeFrameColors } from "./highlighter";
 import { CATALOG_LOADERS, type CatalogEntry, type PreviewColors } from "./theme-catalog";
 
