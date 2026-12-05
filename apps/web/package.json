@@ -30,6 +30,7 @@
     "prettier": "^3.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "tdsh": "workspace:*",
     "tinycolor2": "^1.6.0"
   },
   "devDependencies": {
