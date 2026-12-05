@@ -16,7 +16,7 @@ export function GET() {
   for (const section of docSections()) {
     lines.push(`## ${section.title}`, "");
     for (const link of section.links) {
-      const doc = findDoc(link.href.replace("/docs/", ""));
+      const doc = findDoc(link.slug);
       lines.push(`- [${link.title}](${site.url}${link.href}.md): ${doc?.description ?? ""}`);
     }
     lines.push("");

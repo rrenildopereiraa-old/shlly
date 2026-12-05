@@ -5,6 +5,7 @@ export type Doc = (typeof allDocs)[number];
 
 /** A page's title and address, small enough to hand to a client component. */
 export interface DocLink {
+  slug: string;
   title: string;
   href: string;
 }
@@ -26,8 +27,9 @@ export function findDoc(slug: string): Doc | undefined {
   return bySlug.get(slug);
 }
 
+/** The first page, index.mdx, is /docs itself. */
 export function docHref(slug: string): string {
-  return `/docs/${slug}`;
+  return slug === "index" ? "/docs" : `/docs/${slug}`;
 }
 
 /** The sidebar's sections with each page's title, for the navigation. */
@@ -35,6 +37,7 @@ export function docSections(): DocSection[] {
   return sidebarConfig.docs.map((section) => ({
     title: section.title,
     links: section.items.map((slug) => ({
+      slug,
       title: bySlug.get(slug)?.title ?? slug,
       href: docHref(slug),
     })),
@@ -44,7 +47,7 @@ export function docSections(): DocSection[] {
 /** The pages before and after this one in reading order. */
 export function docNeighbors(slug: string): { previous?: DocLink; next?: DocLink } {
   const index = docs.findIndex((doc) => doc.slug === slug);
-  const link = (doc?: Doc) => doc && { title: doc.title, href: docHref(doc.slug) };
+  const link = (doc?: Doc) => doc && { slug: doc.slug, title: doc.title, href: docHref(doc.slug) };
   return { previous: link(docs[index - 1]), next: link(docs[index + 1]) };
 }
 

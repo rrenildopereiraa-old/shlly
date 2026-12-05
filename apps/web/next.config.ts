@@ -11,12 +11,16 @@ const nextConfig: NextConfig = {
       // The editor lived at `/editor` while `/` was a landing page. Its share
       // links still open, query and all, now that the editor is back at `/`.
       { source: "/editor", destination: "/", permanent: true },
-      { source: "/docs", destination: "/docs/installation", permanent: false },
+      { source: "/docs/index", destination: "/docs", permanent: true },
+      { source: "/docs/installation", destination: "/docs", permanent: true },
     ];
   },
   async rewrites() {
     // Every docs page as plain Markdown, for agents: add .md to its address.
-    return [{ source: "/docs/:slug.md", destination: "/api/docs-md/:slug" }];
+    return [
+      { source: "/docs.md", destination: "/api/docs-md/index" },
+      { source: "/docs/:slug.md", destination: "/api/docs-md/:slug" },
+    ];
   },
 };
 
