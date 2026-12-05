@@ -1,5 +1,6 @@
 import { allDocs } from "content-collections";
 import { sidebarConfig } from "@/config/sidebar.ts";
+import { type SearchEntry, splitPage } from "@/lib/search.ts";
 
 export type Doc = (typeof allDocs)[number];
 
@@ -54,4 +55,11 @@ export function docNeighbors(slug: string): { previous?: DocLink; next?: DocLink
 /** The page as plain Markdown: its title, its description and its body as written. */
 export function docMarkdown(doc: Doc): string {
   return `# ${doc.title}\n\n${doc.description}\n\n${doc.content.trim()}\n`;
+}
+
+/** Every page's sections, for the search dialog. */
+export function searchEntries(): SearchEntry[] {
+  return docs.flatMap((doc) =>
+    splitPage(doc.title, docHref(doc.slug), `${doc.description}\n\n${doc.content}`),
+  );
 }
