@@ -10,7 +10,7 @@ export class UsageError extends Error {}
 export const COMMANDS = ["render", "themes", "ratios"] as const;
 export type Command = (typeof COMMANDS)[number];
 
-export const DEFAULT_THEME = "lime";
+export const DEFAULT_THEME = "mono";
 export const DEFAULT_MODE: Mode = "dark";
 export const DEFAULT_PADDING = 64;
 const MAX_PADDING = 512;

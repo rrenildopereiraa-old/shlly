@@ -19,6 +19,8 @@ import amber from "shlly/themes/amber-theme.json";
 import eclipsa from "shlly/themes/eclipsa-theme.json";
 import limeDark from "shlly/themes/lime-dark-theme.json";
 import limeLight from "shlly/themes/lime-light-theme.json";
+import monoDark from "shlly/themes/mono-dark-theme.json";
+import monoLight from "shlly/themes/mono-light-theme.json";
 import tinycolor from "tinycolor2";
 import type { ResolvedMode } from "./chrome-theme";
 import {
@@ -47,13 +49,20 @@ export const LANGUAGES = {
 
 export type LanguageId = keyof typeof LANGUAGES;
 
-export const THEME_NAME = "Lime";
+export const THEME_NAME = "Mono";
 
-const BUILTIN_THEMES = [limeLight, limeDark, eclipsa, amber] as ThemeInput[];
+const BUILTIN_THEMES = [monoLight, monoDark, limeLight, limeDark, eclipsa, amber] as ThemeInput[];
 
-// The canonical theme list users pick from. "Lime" is adaptive: it renders
-// Lime Light or Lime Dark, following the frame's scheme.
+// Built-in themes with a light and a dark file, picked by the frame's scheme.
+const ADAPTIVE: Record<string, Record<ResolvedMode, { name: string }>> = {
+  Mono: { light: monoLight, dark: monoDark },
+  Lime: { light: limeLight, dark: limeDark },
+};
+
+// The canonical theme list users pick from. "Mono" and "Lime" are adaptive:
+// each renders its light or dark file, following the frame's scheme.
 export const THEMES = {
+  Mono: "Mono",
   Lime: "Lime",
   [eclipsa.name]: eclipsa.name,
   [amber.name]: amber.name,
@@ -62,12 +71,13 @@ export const THEMES = {
 
 export type ThemeId = keyof typeof THEMES;
 
-// Legacy names - old share URLs keep working. Default, and the Light and
-// Monochrome themes it was made of, were removed in favor of Lime.
+// Legacy names - old share URLs keep working.
 const LEGACY_THEME_NAMES: Record<string, string> = {
   Default: "Lime",
   Light: "Lime",
-  Monochrome: "Lime",
+  Monochrome: "Mono",
+  [monoLight.name]: "Mono",
+  [monoDark.name]: "Mono",
   [limeLight.name]: "Lime",
   [limeDark.name]: "Lime",
 };
@@ -80,7 +90,8 @@ export function normalizeThemeName(name: string): string {
 // given scheme.
 export function resolveShikiTheme(themeName: string, mode: ResolvedMode): string {
   const name = normalizeThemeName(themeName);
-  if (name === "Lime") return mode === "dark" ? limeDark.name : limeLight.name;
+  const adaptive = ADAPTIVE[name];
+  if (adaptive) return adaptive[mode].name;
   const catalogTheme = CATALOG_THEMES.find((theme) => theme.id === name);
   if (catalogTheme) {
     return mode === "light" && "light" in catalogTheme ? catalogTheme.light : catalogTheme.dark;
@@ -211,6 +222,10 @@ function firstColor(colors: Record<string, string | null>, ...keys: string[]): s
 // Frame colors per scheme. Adaptive themes (Lime) carry distinct light
 // and dark sets; static themes carry the same set for both schemes.
 export const THEME_FRAME_COLORS: Record<string, Record<ResolvedMode, FrameColors>> = {
+  Mono: {
+    light: readThemeFrameColors(monoLight),
+    dark: readThemeFrameColors(monoDark),
+  },
   Lime: {
     light: readThemeFrameColors(limeLight),
     dark: readThemeFrameColors(limeDark),
