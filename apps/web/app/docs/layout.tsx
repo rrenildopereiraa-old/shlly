@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { MobileNav } from "@/components/docs/mobile-nav.tsx";
+import { DocsSearch } from "@/components/docs/search.tsx";
 import { DocsNav } from "@/components/docs/sidebar.tsx";
 import { TableOfContents } from "@/components/docs/toc.tsx";
 import { Logo } from "@/components/logo.tsx";
-import { docSections } from "@/lib/docs.ts";
+import { docSections, searchEntries } from "@/lib/docs.ts";
 import { site } from "@/lib/site.ts";
 
 const NAV_LINK = "c:hint fs:sm td:none h:c:label fv:oc:focus fv:os:s fv:ow:2";
@@ -25,7 +26,10 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
           <Link href="/docs" aria-label={`${site.name} docs`} className="d:f ai:c td:none">
             <Logo />
           </Link>
-          <nav aria-label="Site" className="d:f ai:c g:6 ml:auto">
+          <div className="ml:auto">
+            <DocsSearch entries={searchEntries()} />
+          </div>
+          <nav aria-label="Site" className="d:f ai:c g:4 @md:g:6">
             <Link href="/docs" className="c:label fs:sm fw:600 td:none">
               Docs
             </Link>

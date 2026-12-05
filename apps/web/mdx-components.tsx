@@ -4,21 +4,13 @@ import { Children, cloneElement, type ComponentProps, isValidElement, type React
 import { Callout } from "@/components/docs/callout.tsx";
 import { Code } from "@/components/docs/code.tsx";
 import { DISPLAY_STYLE, MONO_STYLE } from "@/lib/fonts.ts";
+import { slugify } from "@/lib/search.ts";
 
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(textOf).join("");
   if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
   return "";
-}
-
-/** "Light and dark" → "light-and-dark", for the heading's anchor. */
-function slugify(children: ReactNode): string {
-  return textOf(children)
-    .toLowerCase()
-    .replace(/['’]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 }
 
 function InlineCode({ heading, ...props }: ComponentProps<"code"> & { heading?: boolean }) {
@@ -42,7 +34,7 @@ const inHeading = (children: ReactNode) =>
 /** A section heading with an anchor of its own, which the table of contents links to. */
 function heading(Tag: "h2" | "h3", className: string) {
   return function Heading({ children }: { children?: ReactNode }) {
-    const id = slugify(children);
+    const id = slugify(textOf(children));
     return (
       <Tag id={id} className={`p:r smt:20 ${className}`} style={DISPLAY_STYLE}>
         <a href={`#${id}`} className="c:current td:none h:c:accent">
