@@ -49,7 +49,7 @@ export default function Image() {
           shlly
         </div>
         <div style={{ display: "flex", marginTop: 28, fontSize: 40, color: "#a1a1aa" }}>
-          Code images from the terminal, for people and AI agents.
+          Generate awesome code images from the terminal.
         </div>
       </div>
     </div>,

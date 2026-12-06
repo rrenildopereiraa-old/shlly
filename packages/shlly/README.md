@@ -1,6 +1,6 @@
 # shlly
 
-Gorgeous code images from the terminal, for people and AI agents.
+Generate awesome code images from the terminal.
 
 ```bash
 npx shlly app.ts
