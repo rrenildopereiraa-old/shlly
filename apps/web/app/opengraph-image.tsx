@@ -24,9 +24,6 @@ export default function Image() {
         height: "100%",
         padding: 80,
         backgroundColor: "#09090b",
-        backgroundImage:
-          "linear-gradient(#27272a 1px, transparent 1px), linear-gradient(90deg, #27272a 1px, transparent 1px)",
-        backgroundSize: "80px 80px",
         color: "#fafafa",
         fontFamily: "Hanken Grotesk",
       }}
