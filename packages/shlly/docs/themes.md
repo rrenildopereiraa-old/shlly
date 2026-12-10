@@ -1,7 +1,6 @@
----
-title: Themes
-description: The themes, and light and dark mode.
----
+# Themes
+
+The themes, and light and dark mode.
 
 ```bash
 shlly app.ts --theme nord

@@ -10,6 +10,7 @@ import {
   type RenderArgs,
   UsageError,
 } from "./args.ts";
+import { DOC_PAGES, readDoc } from "./pages.ts";
 import { RATIOS } from "./ratios.ts";
 import { type ImageFormat, languageForFile, render } from "./render.ts";
 import { previewColors, resolveTheme, THEME_FAMILIES, type Mode } from "./themes.ts";
@@ -58,6 +59,7 @@ function help() {
       `  shlly <file> [flags]        Render a file to an image`,
       `  shlly themes                List themes`,
       `  shlly ratios                List ratios and sizes`,
+      `  shlly docs [page]           List the docs, or print a page as Markdown`,
       "",
       bold("Input"),
       flag("<file>", "A file, or - to read from stdin"),
@@ -229,6 +231,18 @@ async function runRender(args: RenderArgs, asJson: boolean) {
   out.write(`${green("✓")} ${bold(output)}  ${dim(details.join(" · "))}\n`);
 }
 
+function showDocs(page: string | undefined, asJson: boolean) {
+  if (page) {
+    const markdown = readDoc(page);
+    return asJson ? json({ page, markdown }) : out.write(markdown);
+  }
+  if (asJson) return json(DOC_PAGES.map(({ id, title }) => ({ id, title })));
+  for (const { id, title } of DOC_PAGES) {
+    out.write(pretty ? `  ${bold(id.padEnd(10))}${dim(title)}\n` : `${id}\t${title}\n`);
+  }
+  if (pretty) out.write(`\n  ${dim("Print one with shlly docs <page>.")}\n`);
+}
+
 async function main() {
   const args = parse(process.argv.slice(2));
   switch (args.kind) {
@@ -242,6 +256,8 @@ async function main() {
       return listThemes(args.mode, args.json);
     case "ratios":
       return listRatios(args.json);
+    case "docs":
+      return showDocs(args.page, args.json);
     case "render":
       return runRender(args.render, args.json);
   }

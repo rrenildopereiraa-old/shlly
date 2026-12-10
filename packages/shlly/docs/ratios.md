@@ -1,7 +1,6 @@
----
-title: Ratios
-description: Shapes, and fixed sizes for social posts.
----
+# Ratios
+
+Shapes, and fixed sizes for social posts.
 
 ```bash
 shlly app.ts --ratio 16:9
