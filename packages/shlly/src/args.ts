@@ -1,4 +1,5 @@
 import { parseArgs } from "node:util";
+import { DOC_IDS } from "./pages.ts";
 import { findRatio, RATIO_IDS, type Ratio } from "./ratios.ts";
 import { isLanguage, LANGUAGE_IDS } from "./render.ts";
 import { didYouMean } from "./suggest.ts";
@@ -7,7 +8,7 @@ import { type Mode, resolveTheme, type ResolvedTheme, themeIds } from "./themes.
 /** A mistake in how shlly was called. Its message is shown as is. */
 export class UsageError extends Error {}
 
-export const COMMANDS = ["render", "themes", "ratios"] as const;
+export const COMMANDS = ["render", "themes", "ratios", "docs"] as const;
 export type Command = (typeof COMMANDS)[number];
 
 export const DEFAULT_THEME = "mono";
@@ -54,6 +55,7 @@ export type ParsedArgs =
   | { kind: "version"; json: boolean }
   | { kind: "themes"; json: boolean; mode: Mode }
   | { kind: "ratios"; json: boolean }
+  | { kind: "docs"; json: boolean; page?: string }
   | { kind: "render"; json: boolean; render: RenderArgs };
 
 /** `12-40`, `12`, `12-`: 1-based, inclusive. */
@@ -136,6 +138,16 @@ export function parse(argv: string[]): ParsedArgs {
 
   if (command === "themes") return { kind: "themes", json, mode: parseMode(values.mode) };
   if (command === "ratios") return { kind: "ratios", json };
+  if (command === "docs") {
+    if (!first) return { kind: "docs", json };
+    const page = first.toLowerCase().replace(/\.md$/, "");
+    if (!DOC_IDS.includes(page)) {
+      throw new UsageError(
+        `No docs page "${first}".${didYouMean(page, DOC_IDS)} Run shlly docs to see them all.`,
+      );
+    }
+    return { kind: "docs", json, page };
+  }
 
   if (!first) {
     if (positionals.length === 0 && argv.length === 0) return { kind: "help", json };

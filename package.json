@@ -1,7 +1,7 @@
 {
   "name": "shlly-workspace",
   "private": true,
-  "description": "Gorgeous code images, fully customizable from the UI.",
+  "description": "Code images from the terminal, for people and AI agents.",
   "license": "MIT",
   "type": "module",
   "scripts": {

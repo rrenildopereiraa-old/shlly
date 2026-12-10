@@ -1,7 +1,6 @@
----
-title: Render
-description: Every flag, output format and exit code.
----
+# Render
+
+Every flag, output format and exit code.
 
 ```bash
 shlly <file> [flags]
@@ -26,16 +25,16 @@ shlly detects the language from the file's extension. Code from stdin, or a file
 | `--output` | `-o`  | Where to write the image. The ending picks the format: `.png` or `.svg` | `<file>.png` |
 | `--json`   |       | Print the result, or the error, as JSON                                 |              |
 
-PNGs are drawn at twice their layout size, so they stay sharp on high-density screens. A [fixed-size ratio](/docs/ratios) comes out at exactly its size instead.
+PNGs are drawn at twice their layout size, so they stay sharp on high-density screens. A [fixed-size ratio](./ratios.md) comes out at exactly its size instead.
 
 ## Look
 
 | Flag        | Short | What it does                                      | Default |
 | ----------- | ----- | ------------------------------------------------- | ------- |
-| `--theme`   | `-t`  | A theme from [Themes](/docs/themes)               | `mono`  |
+| `--theme`   | `-t`  | A theme from [Themes](./themes.md)                | `mono`  |
 | `--mode`    | `-m`  | `light` or `dark`, for themes that have both      | `dark`  |
 | `--padding` | `-p`  | Space around the window, in pixels, from 0 to 512 | `64`    |
-| `--ratio`   | `-r`  | A shape or size from [Ratios](/docs/ratios)       | `auto`  |
+| `--ratio`   | `-r`  | A shape or size from [Ratios](./ratios.md)        | `auto`  |
 
 ## Other commands
 
@@ -43,6 +42,7 @@ PNGs are drawn at twice their layout size, so they stay sharp on high-density sc
 | ----------------------- | -------------------------------------------- |
 | `shlly themes`          | Lists themes. Add `--json` for their colors. |
 | `shlly ratios`          | Lists ratios and fixed sizes.                |
+| `shlly docs [page]`     | Lists these docs, or prints a page.          |
 | `shlly --help`, `-h`    | Shows every flag.                            |
 | `shlly --version`, `-v` | Shows the version.                           |
 

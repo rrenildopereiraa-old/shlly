@@ -1,7 +1,6 @@
----
-title: For AI agents
-description: Let Claude or another agent make code images for you.
----
+# For AI agents
+
+Let Claude or another agent make code images for you.
 
 shlly is made to be run by Claude and other coding agents as much as by people. Ask your agent for a code image and it runs shlly, checks the image and hands it back.
 
@@ -15,7 +14,7 @@ Add this to your project's `AGENTS.md` (or `CLAUDE.md`):
 Make code images with shlly. Run `npx shlly --help` for every flag.
 
 - `npx shlly <file> -o <image>.png`: `-t` theme, `-m light|dark`, `-p` padding, `-r` ratio such as `x-post`, `-L 12-40` for some lines.
-- `npx shlly themes` and `npx shlly ratios` list the values.
+- `npx shlly themes` and `npx shlly ratios` list the values; `npx shlly docs` has the full guide.
 - Add `--json` to get the path, size and theme back as JSON.
 - Look at the image before sharing it, and render again if something's off.
 ```
@@ -32,4 +31,4 @@ That's all an agent needs: the help text, the lists and the error messages cover
 
 ## These docs, as text
 
-Every page is also plain Markdown: add `.md` to its address, like [/docs/render.md](/docs/render.md). [/llms.txt](/llms.txt) lists them all for tools that read it.
+`shlly docs` lists these pages and `shlly docs <page>` prints one, as Markdown. They also ship with the package, in `node_modules/shlly/docs/`.

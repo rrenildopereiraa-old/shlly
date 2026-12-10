@@ -1,7 +1,6 @@
----
-title: Installation
-description: Install shlly and make your first images.
----
+# Installation
+
+Install shlly and make your first images.
 
 shlly turns code into an image from the terminal. No browser, no editor: give it a file, get a PNG.
 
@@ -43,7 +42,9 @@ cat query.sql | shlly - -l sql -o query.svg
 
 ## What's next
 
-- [Render](/docs/render): every flag.
-- [Themes](/docs/themes): the themes, and how light and dark mode work.
-- [Ratios](/docs/ratios): shapes and fixed sizes for social posts.
-- [For AI agents](/docs/agents): let Claude or another agent make images for you.
+- [Render](./render.md): every flag.
+- [Themes](./themes.md): the themes, and how light and dark mode work.
+- [Ratios](./ratios.md): shapes and fixed sizes for social posts.
+- [For AI agents](./agents.md): let Claude or another agent make images for you.
+
+In a terminal, `shlly docs` lists these pages and `shlly docs <page>` prints one.
