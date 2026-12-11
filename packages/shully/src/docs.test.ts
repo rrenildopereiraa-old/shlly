@@ -38,7 +38,7 @@ describe("docs", () => {
     }
   });
 
-  it("opens a page with shlly docs", () => {
+  it("opens a page with shully docs", () => {
     expect(parse(["docs"])).toEqual({ kind: "docs", json: false });
     expect(parse(["docs", "Themes.md", "--json"])).toEqual({
       kind: "docs",

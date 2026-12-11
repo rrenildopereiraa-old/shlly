@@ -3,7 +3,7 @@
 The themes, and light and dark mode.
 
 ```bash
-shlly app.ts --theme nord
+shully app.ts --theme nord
 ```
 
 | Theme        | Modes       |
@@ -21,14 +21,14 @@ shlly app.ts --theme nord
 | `dracula`    | dark        |
 | `nord`       | dark        |
 
-`mono`, black and white, is the default. `shlly themes` lists them with color swatches in a terminal, and `shlly themes --json` lists them with their colors.
+`mono`, black and white, is the default. `shully themes` lists them with color swatches in a terminal, and `shully themes --json` lists them with their colors.
 
 ## Light and dark
 
 A theme with both modes follows `--mode`, which is `dark` unless you say otherwise:
 
 ```bash
-shlly app.ts -t github -m light
+shully app.ts -t github -m light
 ```
 
 To pick a mode inside the theme's name instead, use the name of its light or dark version:

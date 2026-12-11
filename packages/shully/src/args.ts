@@ -5,7 +5,7 @@ import { isLanguage, LANGUAGE_IDS } from "./render.ts";
 import { didYouMean } from "./suggest.ts";
 import { type Mode, resolveTheme, type ResolvedTheme, themeIds } from "./themes.ts";
 
-/** A mistake in how shlly was called. Its message is shown as is. */
+/** A mistake in how shully was called. Its message is shown as is. */
 export class UsageError extends Error {}
 
 export const COMMANDS = ["render", "themes", "ratios", "docs"] as const;
@@ -43,7 +43,7 @@ export interface RenderArgs {
   lines?: LineRange;
   /** `undefined` detects it from the file name. */
   lang?: string;
-  /** `undefined` writes next to where shlly runs, named after the file. */
+  /** `undefined` writes next to where shully runs, named after the file. */
   output?: string;
   theme: ResolvedTheme;
   padding: number;
@@ -102,7 +102,7 @@ function longName(quoted: string): string {
   return match?.[0] ?? quoted.replace(/^-+/, "");
 }
 
-/** parseArgs' error as one shlly explains, with a suggestion where one fits. */
+/** parseArgs' error as one shully explains, with a suggestion where one fits. */
 function unknownOption(error: NodeJS.ErrnoException): UsageError {
   const flag = /'(-{1,2}[^']+)'/.exec(error.message)?.[1];
   if (!flag) return new UsageError(error.message);
@@ -111,11 +111,11 @@ function unknownOption(error: NodeJS.ErrnoException): UsageError {
     return new UsageError(`--${longName(flag)} needs a value after it.`);
   }
   return new UsageError(
-    `Unknown flag ${flag}.${didYouMean(flag, FLAG_NAMES)} Run shlly --help to see every flag.`,
+    `Unknown flag ${flag}.${didYouMean(flag, FLAG_NAMES)} Run shully --help to see every flag.`,
   );
 }
 
-/** Reads shlly's arguments, without the node and script paths. */
+/** Reads shully's arguments, without the node and script paths. */
 export function parse(argv: string[]): ParsedArgs {
   let parsed;
   try {
@@ -143,7 +143,7 @@ export function parse(argv: string[]): ParsedArgs {
     const page = first.toLowerCase().replace(/\.md$/, "");
     if (!DOC_IDS.includes(page)) {
       throw new UsageError(
-        `No docs page "${first}".${didYouMean(page, DOC_IDS)} Run shlly docs to see them all.`,
+        `No docs page "${first}".${didYouMean(page, DOC_IDS)} Run shully docs to see them all.`,
       );
     }
     return { kind: "docs", json, page };
@@ -151,11 +151,11 @@ export function parse(argv: string[]): ParsedArgs {
 
   if (!first) {
     if (positionals.length === 0 && argv.length === 0) return { kind: "help", json };
-    throw new UsageError("Give a file to render, like shlly app.ts, or - to read from stdin.");
+    throw new UsageError("Give a file to render, like shully app.ts, or - to read from stdin.");
   }
   if (rest.length > 0) {
     throw new UsageError(
-      `shlly renders one file at a time, but got ${positionals.length}: ${positionals.join(", ")}.`,
+      `shully renders one file at a time, but got ${positionals.length}: ${positionals.join(", ")}.`,
     );
   }
 
@@ -164,7 +164,7 @@ export function parse(argv: string[]): ParsedArgs {
   const theme = resolveTheme(themeId, mode);
   if (!theme) {
     throw new UsageError(
-      `Unknown theme "${themeId}".${didYouMean(themeId, themeIds())} Run shlly themes to see them all.`,
+      `Unknown theme "${themeId}".${didYouMean(themeId, themeIds())} Run shully themes to see them all.`,
     );
   }
 
@@ -172,7 +172,7 @@ export function parse(argv: string[]): ParsedArgs {
   const ratio = findRatio(ratioId);
   if (!ratio) {
     throw new UsageError(
-      `Unknown ratio "${ratioId}".${didYouMean(ratioId, RATIO_IDS)} Run shlly ratios to see them all.`,
+      `Unknown ratio "${ratioId}".${didYouMean(ratioId, RATIO_IDS)} Run shully ratios to see them all.`,
     );
   }
 

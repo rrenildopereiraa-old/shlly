@@ -1,5 +1,5 @@
 // Reads the colors of the window around the code from each theme, and the
-// colors of a few tokens for `shlly themes`, into themes/catalog.json.
+// colors of a few tokens for `shully themes`, into themes/catalog.json.
 // `vpx scripts/theme-catalog.ts` writes it; a test checks it is current.
 import { createHighlighter, type ThemeRegistration } from "shiki";
 import tinycolor from "tinycolor2";

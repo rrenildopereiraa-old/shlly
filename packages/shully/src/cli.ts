@@ -18,8 +18,8 @@ import { previewColors, resolveTheme, THEME_FAMILIES, type Mode } from "./themes
 const out = process.stdout;
 const err = process.stderr;
 
-// A reader that stops early, like `shlly themes | head`, closes the pipe:
-// that ends shlly quietly instead of crashing it.
+// A reader that stops early, like `shully themes | head`, closes the pipe:
+// that ends shully quietly instead of crashing it.
 out.on("error", (error: NodeJS.ErrnoException) => {
   if (error.code === "EPIPE") process.exit(0);
   throw error;
@@ -53,13 +53,13 @@ function help() {
   const flag = (name: string, text: string) => `  ${bold(name.padEnd(24))}${text}`;
   out.write(
     [
-      `${bold("shlly")} ${dim(`v${packageJson.version}`)}: code images from the terminal`,
+      `${bold("shully")} ${dim(`v${packageJson.version}`)}: code images from the terminal`,
       "",
       bold("Usage"),
-      `  shlly <file> [flags]        Render a file to an image`,
-      `  shlly themes                List themes`,
-      `  shlly ratios                List ratios and sizes`,
-      `  shlly docs [page]           List the docs, or print a page as Markdown`,
+      `  shully <file> [flags]        Render a file to an image`,
+      `  shully themes                List themes`,
+      `  shully ratios                List ratios and sizes`,
+      `  shully docs [page]           List the docs, or print a page as Markdown`,
       "",
       bold("Input"),
       flag("<file>", "A file, or - to read from stdin"),
@@ -80,10 +80,10 @@ function help() {
       flag("-v, --version", "Show the version"),
       "",
       bold("Examples"),
-      `  shlly app.ts`,
-      `  shlly app.ts -t nord -p 96 -r x-post -o shot.png`,
-      `  shlly server.go -L 20-48 -m light`,
-      `  cat query.sql | shlly - -l sql -o query.svg`,
+      `  shully app.ts`,
+      `  shully app.ts -t nord -p 96 -r x-post -o shot.png`,
+      `  shully server.go -L 20-48 -m light`,
+      `  cat query.sql | shully - -l sql -o query.svg`,
       "",
     ].join("\n"),
   );
@@ -139,7 +139,7 @@ async function readInput(file: string): Promise<string> {
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
     if (code === "ENOENT") throw new UsageError(`No file at ${file}.`);
-    if (code === "EISDIR") throw new UsageError(`${file} is a folder; give shlly a file.`);
+    if (code === "EISDIR") throw new UsageError(`${file} is a folder; give shully a file.`);
     throw error;
   }
 }
@@ -158,7 +158,7 @@ function outputFormat(path: string): ImageFormat {
   const extension = extname(path).toLowerCase();
   if (extension === ".png" || extension === ".svg") return extension.slice(1) as ImageFormat;
   throw new UsageError(
-    `shlly writes .png and .svg images, so --output ${path} needs one of those endings.`,
+    `shully writes .png and .svg images, so --output ${path} needs one of those endings.`,
   );
 }
 
@@ -182,7 +182,7 @@ function spinner(text: string) {
 
 async function runRender(args: RenderArgs, asJson: boolean) {
   const fromStdin = args.file === "-";
-  const output = args.output ?? `${fromStdin ? "shlly" : basename(args.file)}.png`;
+  const output = args.output ?? `${fromStdin ? "shully" : basename(args.file)}.png`;
   const format = outputFormat(output);
   const code = pickLines(await readInput(args.file), args);
   const lang = args.lang ?? (fromStdin ? "text" : languageForFile(args.file));
@@ -240,7 +240,7 @@ function showDocs(page: string | undefined, asJson: boolean) {
   for (const { id, title } of DOC_PAGES) {
     out.write(pretty ? `  ${bold(id.padEnd(10))}${dim(title)}\n` : `${id}\t${title}\n`);
   }
-  if (pretty) out.write(`\n  ${dim("Print one with shlly docs <page>.")}\n`);
+  if (pretty) out.write(`\n  ${dim("Print one with shully docs <page>.")}\n`);
 }
 
 async function main() {
