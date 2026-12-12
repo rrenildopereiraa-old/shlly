@@ -3,7 +3,7 @@
 Shapes, and fixed sizes for social posts.
 
 ```bash
-shlly app.ts --ratio 16:9
+shully app.ts --ratio 16:9
 ```
 
 By default, the image is sized to the code. `--ratio` gives it a shape, widening or heightening the background around the window to fit.
@@ -32,4 +32,4 @@ These come out at exactly their size in pixels, ready to post:
 
 The window is centered and keeps its proportions. Long code is scaled down to fit, and short code is never drawn larger than twice its layout size.
 
-`shlly ratios` lists them all.
+`shully ratios` lists them all.

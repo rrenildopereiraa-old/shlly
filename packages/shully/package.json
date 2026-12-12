@@ -1,15 +1,15 @@
 {
-  "name": "shlly",
+  "name": "shully",
   "version": "0.1.0",
   "description": "Generate awesome code images from the terminal.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rrenildopereiraa/shlly.git",
-    "directory": "packages/shlly"
+    "url": "git+https://github.com/rrenildopereiraa/shully.git",
+    "directory": "packages/shully"
   },
   "bin": {
-    "shlly": "./dist/cli.mjs"
+    "shully": "./dist/cli.mjs"
   },
   "files": [
     "dist",

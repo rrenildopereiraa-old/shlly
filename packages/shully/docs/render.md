@@ -3,10 +3,10 @@
 Every flag, output format and exit code.
 
 ```bash
-shlly <file> [flags]
+shully <file> [flags]
 ```
 
-Renders a file into an image. `shlly render <file>` does the same.
+Renders a file into an image. `shully render <file>` does the same.
 
 ## Input
 
@@ -16,7 +16,7 @@ Renders a file into an image. `shlly render <file>` does the same.
 | `--lines` | `-L`  | Only these lines: `12`, `12-40`, or `12-` for line 12 to the end                          | every line         |
 | `--lang`  | `-l`  | The language, as a [Shiki language](https://shiki.style/languages) id or alias, or `text` | from the file name |
 
-shlly detects the language from the file's extension. Code from stdin, or a file it doesn't recognize, renders as plain text unless you pass `--lang`.
+shully detects the language from the file's extension. Code from stdin, or a file it doesn't recognize, renders as plain text unless you pass `--lang`.
 
 ## Output
 
@@ -38,17 +38,17 @@ PNGs are drawn at twice their layout size, so they stay sharp on high-density sc
 
 ## Other commands
 
-| Command                 | What it does                                 |
-| ----------------------- | -------------------------------------------- |
-| `shlly themes`          | Lists themes. Add `--json` for their colors. |
-| `shlly ratios`          | Lists ratios and fixed sizes.                |
-| `shlly docs [page]`     | Lists these docs, or prints a page.          |
-| `shlly --help`, `-h`    | Shows every flag.                            |
-| `shlly --version`, `-v` | Shows the version.                           |
+| Command                  | What it does                                 |
+| ------------------------ | -------------------------------------------- |
+| `shully themes`          | Lists themes. Add `--json` for their colors. |
+| `shully ratios`          | Lists ratios and fixed sizes.                |
+| `shully docs [page]`     | Lists these docs, or prints a page.          |
+| `shully --help`, `-h`    | Shows every flag.                            |
+| `shully --version`, `-v` | Shows the version.                           |
 
 ## Output and exit codes
 
-In a terminal, shlly shows a spinner and then a summary:
+In a terminal, shully shows a spinner and then a summary:
 
 ```text
 ✓ shot.png  1200 × 675 · Nord · typescript · 84 KB
@@ -64,8 +64,8 @@ In a pipe, a script or an agent's shell, it prints only the path it wrote. Set `
 
 ## Mistakes
 
-When a flag, theme, ratio or language doesn't exist, shlly says what it didn't recognize and suggests the closest one:
+When a flag, theme, ratio or language doesn't exist, shully says what it didn't recognize and suggests the closest one:
 
 ```text
-error: Unknown flag --pad. Did you mean "--padding"? Run shlly --help to see every flag.
+error: Unknown flag --pad. Did you mean "--padding"? Run shully --help to see every flag.
 ```
